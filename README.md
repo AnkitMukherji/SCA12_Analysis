@@ -54,8 +54,11 @@ The Day 15 and Day 30 directories each contain the following stages:
 | 01–04 | Merge barcode FASTQs by sample, screen for primer matches, and trim the universal primer and cloning overhang with Cutadapt. Review primer orientation and trimming logs. |
 | 05–08 | Align with minimap2, check and subset alignments to the locus with SAMtools, pool alignments, and extract supporting introns with intron-prospector. |
 | 09 | Use BLAST to locate the gene-specific primer and the GTF utility to adjust reference transcript boundaries for primer-aware comparison. |
-| 10 | Run FLAIR v3.0.1 separately against the two capped annotation sets. The script checks required inputs, BAM integrity, and junction BED fields before reconstructing transcript models. |
-| 11–13 | Prepare STAR junction support, chromosome-level reference and short-read inputs, and run SQANTI3 QC on the RefSeq-based reconstructed models with CAGE peaks as orthogonal evidence for transcription starts. |
+| 10 | Run FLAIR v3.0.1 separately against the two capped annotation sets. The script merges grouped STAR short-read junction evidence and uses the combined junction table to reconstruct transcript models. |
+| 11–13 | Check STAR junction format before step 10, then stage chromosome-level references, short-read BAMs/junctions and CAGE peaks for SQANTI3 QC on the RefSeq-based models. |
+
+
+Run the STAR-junction check in step 11 before FLAIR in step 10, then stage SQANTI3 inputs with step 12 before running step 13. The [long-read guide](scripts/isoform_analysis/long_read_transcript_estimation/README.md) documents the current parameters, input/output layout and junction-aggregation rules.
 
 The long-read scripts depend on Bash, Python, Cutadapt, minimap2, SAMtools, intron-prospector, BLAST+, FLAIR and SQANTI3. The short-read scripts additionally use StringTie, GffCompare and STAR junction outputs. Review each script's paths, sample lists, reference files, outputs and tool options in sequence. The scripts are documented entry points for their original environment, with adaptation required for a new installation.
 
