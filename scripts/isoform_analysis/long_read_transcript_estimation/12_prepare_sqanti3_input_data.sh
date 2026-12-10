@@ -24,10 +24,17 @@ REFSEQ="$DIR/reference/GCF_000001405.40_GRCh38.p14_genomic_ucsc_nomenclature_emp
 awk 'BEGIN {FS=OFS="\t"} /^#/ {print; next} $1=="chr5" {print}' "$GENCODE" > "$DIR/sqanti3/input_data/references/gencode.chr5.gtf"
 awk 'BEGIN {FS=OFS="\t"} /^#/ {print; next} $1=="chr5" {print}' "$REFSEQ" > "$DIR/sqanti3/input_data/references/refseq.chr5.gtf"
 
-# Extract chromosome 5 from FLAIR isoform gtf
-ISOGTF="$DIR/flair/primary/RefSeq/pooled_reads_transcriptome.isoforms.gtf"
+# Extract chromosome 5 from FLAIR pooled isoform gtf
+ISOGTF="$DIR/flair/pooled_flair/RefSeq/pooled_reads_transcriptome.isoforms.gtf"
 
-awk 'BEGIN {FS=OFS="\t"} /^#/ {print; next} $1=="chr5" {print}' "$ISOGTF" > "$DIR/sqanti3/input_data/flair_isoforms/flair_isoforms.chr5.gtf"
+awk 'BEGIN {FS=OFS="\t"} /^#/ {print; next} $1=="chr5" {print}' "$ISOGTF" > "$DIR/sqanti3/input_data/flair_isoforms/pooled/flair_isoforms_pooled.chr5.gtf"
+
+# Extract chromosome 5 from FLAIR separate bams
+for BAM_GTF in "$DIR"/flair/separate_bam_flair/flair_transcriptome/*/*.gtf;
+do
+    name=$(basename $BAM_GTF "_transcriptome.isoforms.gtf")
+    awk 'BEGIN {FS=OFS="\t"} /^#/ {print; next} $1=="chr5" {print}' "$BAM_GTF" > "$DIR/sqanti3/input_data/flair_isoforms/separate/$name.chr5.gtf"
+done
 
 # Extract chromosome 5 from dragen bams of short read rna-seq data
 BATCH1_DIR="/mnt/faruq2/lab_users/vivek/analysis/RNA-Seq/SCA12/batch1/dragen"
